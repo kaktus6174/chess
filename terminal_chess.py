@@ -71,58 +71,58 @@ def is_valid_knight_move(start: tuple, end: tuple) -> bool:
 def is_valid_black_pawn_move(start: tuple, end: tuple) -> bool:
     return start[0] < end[0] and abs(start[0] - end[0]) == 1
 
-def is_valid_white_pawn_move(start: tuple, end: tuple):
+def is_valid_white_pawn_move(start: tuple, end: tuple) -> bool:
     return start[0] > end[0] and abs(start[0] - end[0]) == 1
 
 def move(start: tuple, end: tuple):
-    whats_on_start = board[start[0]][start[1]]
+    piece = board[start[0]][start[1]]
     whats_on_end = board[end[0]][end[1]]
-    if whats_on_start != "#" and start != end:
-        if whats_on_start.lower() == "r":
+    if piece != "#" and start != end:
+        if piece.lower() == "r":
             if is_valid_rook_move(start, end):
-                board[start[0]][start[1]], board[end[0]][end[1]] = "#", whats_on_start
+                board[start[0]][start[1]], board[end[0]][end[1]] = "#", piece
             else:
                 print("illegal move")
 
-        elif whats_on_start.lower() == "b":
+        elif piece.lower() == "b":
             if is_valid_bishop_move(start, end):
-                board[start[0]][start[1]], board[end[0]][end[1]] = "#", whats_on_start
+                board[start[0]][start[1]], board[end[0]][end[1]] = "#", piece
             else:
                 print("illegal move")
 
-        elif whats_on_start.lower() == "q":
+        elif piece.lower() == "q":
             if is_valid_queen_move(start, end):
-                board[start[0]][start[1]], board[end[0]][end[1]] = "#", whats_on_start
+                board[start[0]][start[1]], board[end[0]][end[1]] = "#", piece
             else:
                 print("illegal move")
 
-        elif whats_on_start.lower() == "k":
+        elif piece.lower() == "k":
             if is_valid_king_move(start, end):
-                board[start[0]][start[1]], board[end[0]][end[1]] = "#", whats_on_start
+                board[start[0]][start[1]], board[end[0]][end[1]] = "#", piece
             else:
                 print("illegal move")
 
-        elif whats_on_start.lower() == "n":
+        elif piece.lower() == "n":
             if is_valid_knight_move(start, end):
-                board[start[0]][start[1]], board[end[0]][end[1]] = "#", whats_on_start
+                board[start[0]][start[1]], board[end[0]][end[1]] = "#", piece
             else:
                 print("illegal move")
 
-        elif whats_on_start == "p":
+        elif piece == "p":
             if is_valid_black_pawn_move(start, end):
                 if whats_on_end == "#" and start[1] == end[1]:
-                    board[start[0]][start[1]], board[end[0]][end[1]] = "#", whats_on_start
+                    board[start[0]][start[1]], board[end[0]][end[1]] = "#", piece
                 elif whats_on_end != "#" and abs(start[1] - end[1]) == 1:
-                    board[start[0]][start[1]], board[end[0]][end[1]] = "#", whats_on_start
+                    board[start[0]][start[1]], board[end[0]][end[1]] = "#", piece
                 else:
                     print("illegal move")
 
-        elif whats_on_start == "P":
+        elif piece == "P":
             if is_valid_white_pawn_move(start, end):
                 if whats_on_end == "#" and start[1] == end[1]:
-                    board[start[0]][start[1]], board[end[0]][end[1]] = "#", whats_on_start
+                    board[start[0]][start[1]], board[end[0]][end[1]] = "#", piece
                 elif whats_on_end != "#" and abs(start[1] - end[1]) == 1:
-                    board[start[0]][start[1]], board[end[0]][end[1]] = "#", whats_on_start
+                    board[start[0]][start[1]], board[end[0]][end[1]] = "#", piece
                 else:
                     print("illegal move")
 
