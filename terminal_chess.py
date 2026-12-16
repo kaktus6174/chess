@@ -1,4 +1,4 @@
-board = [["#" for _ in range(8)] for _ in range(8)]
+chess_board = [["#" for _ in range(8)] for _ in range(8)]
 coordinates = {
                "rows": {"1": 7, 
                         "2": 6, 
@@ -9,7 +9,7 @@ coordinates = {
                         "7": 1, 
                         "8": 0},
 
-               "columns": {"a": 0, 
+               "columns": {"a": 0,
                            "b": 1, 
                            "c": 2, 
                            "d": 3, 
@@ -21,7 +21,7 @@ coordinates = {
 
 
 
-def display_board():
+def display_board(board: list[list[str]]) -> None:
     for row in board:
         row_string = ""
         for i in row:
@@ -30,7 +30,7 @@ def display_board():
         print(row_string)
 
 
-def set_starting_position():
+def set_starting_position(board: list[list[str]]) -> None:
     board[0][0], board[0][7] = "r", "r"
     board[0][1], board[0][6] = "n", "n"
     board[0][2], board[0][5] = "b", "b"
@@ -74,7 +74,7 @@ def is_valid_black_pawn_move(start: tuple, end: tuple) -> bool:
 def is_valid_white_pawn_move(start: tuple, end: tuple) -> bool:
     return start[0] > end[0] and abs(start[0] - end[0]) == 1
 
-def move(start: tuple, end: tuple):
+def move(board: list[list[str]], start: tuple, end: tuple):
     piece = board[start[0]][start[1]]
     whats_on_end = board[end[0]][end[1]]
     if piece != "#" and start != end:
@@ -134,10 +134,10 @@ def move(start: tuple, end: tuple):
     else:
         print("illegal move")
 
-set_starting_position()
-display_board()
+set_starting_position(chess_board)
+display_board(chess_board)
 while True:
     start = convert_coords(input("start: "))
     end = convert_coords(input("end: "))
-    move(start, end)
-    display_board()
+    move(chess_board, start, end)
+    display_board(chess_board)
