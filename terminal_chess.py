@@ -46,11 +46,10 @@ def set_starting_position(board: list[list[str]]) -> None:
          board[6][i] = "P"
 
 def is_valid_notation(coords: str) -> bool:
-    if len(coords) == 2:
-        if coords[0] in coordinates["columns"] and coords[1] in coordinates["rows"]:
-            return True
-        else:
-            return False
+    if len(coords) < 2:
+        return False
+    elif len(coords) == 2 and coords[0] in coordinates["columns"] and coords[1] in coordinates["rows"]:
+        return True
     else:
         return False
 
