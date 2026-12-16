@@ -45,6 +45,14 @@ def set_starting_position(board: list[list[str]]) -> None:
     for i in range(8):
          board[6][i] = "P"
 
+def is_valid_notation(coords: str) -> bool:
+    if len(coords) == 2:
+        if coords[0] in coordinates["columns"] and coords[1] in coordinates["rows"]:
+            return True
+        else:
+            return False
+    else:
+        return False
 
 def convert_coords(coords: str) -> tuple[int, int]:
     column = coords[0]
@@ -137,7 +145,21 @@ def move(board: list[list[str]], start: tuple, end: tuple):
 set_starting_position(chess_board)
 display_board(chess_board)
 while True:
-    start = convert_coords(input("start: "))
-    end = convert_coords(input("end: "))
+    while True:
+        start = input("start: ")
+        if is_valid_notation(start):
+            start = convert_coords(start)
+            break
+        else:
+            print("Invalid notation! (examples of correct notaion: a1, e4, h8, d5)")
+
+    while True:
+        end = input("end: ")
+        if is_valid_notation(end):
+            end = convert_coords(end)
+            break
+        else:
+            print("Invalid notation! (examples of correct notaion: a1, e4, h8, d5)")
+
     move(chess_board, start, end)
     display_board(chess_board)
