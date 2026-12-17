@@ -60,28 +60,28 @@ def convert_coords(coords: str) -> tuple[int, int]:
     row = coordinates["rows"][row]
     return (row, column)
 
-def is_valid_rook_move(start: tuple, end: tuple) -> bool:
+def is_valid_rook_move(start: tuple[int, int], end: tuple[int, int]) -> bool:
     return start[0] == end[0] or start[1] == end[1]
 
-def is_valid_bishop_move(start: tuple, end: tuple) -> bool:
+def is_valid_bishop_move(start: tuple[int, int], end: tuple[int, int]) -> bool:
     return abs(start[0] - end[0]) == abs(start[1] - end[1])
 
-def is_valid_queen_move(start: tuple, end: tuple) -> bool:
+def is_valid_queen_move(start: tuple[int, int], end: tuple[int, int]) -> bool:
     return (start[0] == end[0] or start[1] == end[1]) or (abs(start[0] - end[0]) == abs(start[1] - end[1]))
 
-def is_valid_king_move(start: tuple, end: tuple) -> bool:
+def is_valid_king_move(start: tuple[int, int], end: tuple[int, int]) -> bool:
     return ((start[0] == end[0] or start[1] == end[1]) or (abs(start[0] - end[0]) == abs(start[1] - end[1]))) and (abs(start[0] - end[0]) <= 1 and abs(start[1] - end[1]) <= 1)
 
-def is_valid_knight_move(start: tuple, end: tuple) -> bool:
+def is_valid_knight_move(start: tuple[int, int], end: tuple[int, int]) -> bool:
     return (abs(start[0] - end[0]) == 2 and abs(start[1] - end[1]) == 1) or (abs(start[0] - end[0]) == 1 and abs(start[1] - end[1]) == 2)
 
-def is_valid_black_pawn_move(start: tuple, end: tuple) -> bool:
+def is_valid_black_pawn_move(start: tuple[int, int], end: tuple[int, int]) -> bool:
     return start[0] < end[0] and abs(start[0] - end[0]) == 1
 
-def is_valid_white_pawn_move(start: tuple, end: tuple) -> bool:
+def is_valid_white_pawn_move(start: tuple[int, int], end: tuple[int, int]) -> bool:
     return start[0] > end[0] and abs(start[0] - end[0]) == 1
 
-def move(board: list[list[str]], start: tuple, end: tuple):
+def move(board: list[list[str]], start: tuple[int, int], end: tuple[int, int]):
     piece = board[start[0]][start[1]]
     whats_on_end = board[end[0]][end[1]]
     if piece != "#" and start != end:
